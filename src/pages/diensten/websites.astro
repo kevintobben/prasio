@@ -1,0 +1,379 @@
+---
+// pages/diensten/websites.astro
+import Layout from '../../layouts/Layout.astro';
+
+const features = [
+  {
+    icon: '⚡',
+    title: 'Razendsnel',
+    desc: 'Gebouwd met Astro.js — de snelste framework voor content-gerichte sites. Scores van 95+ in Lighthouse zijn standaard, niet uitzondering.',
+  },
+  {
+    icon: '🔍',
+    title: 'SEO-proof',
+    desc: 'Server-rendered HTML, semantische structuur, Open Graph, gestructureerde data — alles wat zoekmachines nodig hebben om jouw site te vinden.',
+  },
+  {
+    icon: '📱',
+    title: 'Pixel-perfect responsive',
+    desc: 'Van 320px mobiel tot 4K desktop — het design breekt nergens en voelt op elk scherm doordacht aan.',
+  },
+  {
+    icon: '🎨',
+    title: 'CMS-integratie',
+    desc: 'Wil je zelf content beheren? We integreren Payload CMS, Sanity of een ander headless CMS zodat je zonder developer content kunt updaten.',
+  },
+  {
+    icon: '🔗',
+    title: 'Design handoff ready',
+    desc: 'Lever jouw Figma-bestand aan. We halen tokens, componenten en assets direct uit jouw design — geen hertekenen, geen interpretatie.',
+  },
+  {
+    icon: '🚀',
+    title: 'Snelle oplevering',
+    desc: 'Standaard websites leveren we binnen 2-4 weken op. Complexere projecten in de planning die jij kunt voorspellen.',
+  },
+];
+
+const stack = ['Astro.js', 'TypeScript', 'Sass/SCSS', 'Tailwind CSS', 'Payload CMS', 'Vercel / Hetzner'];
+---
+
+<Layout
+  title="Websites"
+  description="Prasio bouwt pixel-perfecte websites in Astro.js. Razendsnel, SEO-proof en gebouwd vanuit jouw Figma design."
+>
+  <!-- Page hero -->
+  <section class="page-hero">
+    <div class="glow glow-1"></div>
+    <div class="container">
+      <div class="breadcrumb reveal">
+        <a href="/diensten">Diensten</a>
+        <span>→</span>
+        <span>Websites</span>
+      </div>
+      <div class="hero-content reveal d1">
+        <div class="service-badge">
+          <span class="badge-num">01</span>
+          <span>Websites</span>
+        </div>
+        <h1>Jouw design.<br><span>Live in de browser.</span></h1>
+        <p class="hero-sub">
+          Van marketingsite tot portfolio — Prasio bouwt websites die er professioneel uitzien, supersnel laden en goed scoren in Google. Altijd vanuit jouw design.
+        </p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn-primary">Start een project</a>
+          <a href="/prijzen" class="btn-secondary">Bekijk tarieven</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features grid -->
+  <section class="features-section s-pad">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="sec-label">Wat je krijgt</div>
+        <h2 class="sec-title">Alles inbegrepen.<br><span>Geen verrassingen.</span></h2>
+      </div>
+      <div class="features-grid">
+        {features.map((f, i) => (
+          <div class={`feature-card reveal d${i % 3}`}>
+            <span class="feature-icon">{f.icon}</span>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="stack-section s-pad">
+    <div class="container">
+      <div class="stack-inner reveal">
+        <div class="stack-text">
+          <div class="sec-label">Tech stack</div>
+          <h2 class="sec-title">Gebouwd op<br><span>moderne tools.</span></h2>
+          <p class="sec-sub">
+            Geen verouderde WordPress-installaties of page builders. Prasio bouwt met de tools die developers en bedrijven over vijf jaar nog steeds gebruiken.
+          </p>
+        </div>
+        <div class="stack-pills">
+          {stack.map(tech => (
+            <span class="stack-pill">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geschikt voor -->
+  <section class="suitable-section s-pad">
+    <div class="container">
+      <div class="sec-label reveal">Geschikt voor</div>
+      <h2 class="sec-title reveal">Welk type website<br><span>pas jij in?</span></h2>
+      <div class="suitable-grid reveal">
+        {[
+          { title: 'Marketing & landingspagina', desc: 'Conversie-gerichte pagina\'s voor je product of dienst. Snelle laadtijden = betere conversie.' },
+          { title: 'Portfolio & showcase', desc: 'Laat je werk zien op een site die net zo goed is als het werk dat je toont.' },
+          { title: 'Bedrijfswebsite', desc: 'Multi-page site met diensten, over, team en contact. Klaar voor SEO en leadgeneratie.' },
+          { title: 'Blog & contentplatform', desc: 'CMS-gestuurde site zodat jij content publiceert zonder developer.' },
+        ].map(item => (
+          <div class="suitable-item">
+            <div class="suitable-dot"></div>
+            <div>
+              <h4>{item.title}</h4>
+              <p>{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="page-cta s-pad">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Klaar voor een website<br>die echt werkt?</h2>
+        <p>Stuur je Figma-bestand of briefing op — we reageren binnen één werkdag.</p>
+        <div class="cta-actions">
+          <a href="/contact" class="btn-primary-light">Start een project</a>
+          <a href="/diensten" class="btn-ghost-light">← Alle diensten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(150deg, #0e3d0d 0%, #155e14 55%, #1e5c1d 100%);
+    padding: 130px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(210,255,170,0.08) 0%, transparent 70%);
+    top: -150px; right: -80px;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(210,255,170,0.45);
+    margin-bottom: 28px;
+  }
+  .breadcrumb a { transition: color 0.2s; }
+  .breadcrumb a:hover { color: #d2ffaa; }
+
+  .service-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(210,255,170,0.6);
+    margin-bottom: 20px;
+  }
+  .badge-num {
+    width: 22px; height: 22px;
+    background: rgba(210,255,170,0.12);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .hero-content h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero-content h1 span { color: #d2ffaa; }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.6);
+    line-height: 1.65;
+    max-width: 500px;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Features */
+  .features-section { background: #f6f6e9; }
+  .section-head { margin-bottom: 48px; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid rgba(21,94,20,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(21,94,20,0.08);
+  }
+  .feature-icon { font-size: 24px; display: block; margin-bottom: 14px; }
+  .feature-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+  }
+
+  /* Stack */
+  .stack-section { background: #fff; }
+  .stack-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .stack-pill {
+    font-size: 13px;
+    font-weight: 500;
+    color: #155e14;
+    background: rgba(21,94,20,0.06);
+    border: 1px solid rgba(21,94,20,0.14);
+    border-radius: 100px;
+    padding: 8px 18px;
+    transition: background 0.2s;
+  }
+  .stack-pill:hover { background: rgba(21,94,20,0.1); }
+
+  /* Suitable */
+  .suitable-section { background: #f6f6e9; }
+  .suitable-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 32px;
+  }
+  .suitable-item {
+    display: flex;
+    gap: 16px;
+    padding: 24px 24px 24px 0;
+    border-bottom: 1px solid rgba(21,94,20,0.08);
+    align-items: flex-start;
+  }
+  .suitable-item:nth-child(odd) { border-right: 1px solid rgba(21,94,20,0.08); padding-right: 40px; }
+  .suitable-item:nth-child(even) { padding-left: 40px; }
+  .suitable-item:nth-last-child(-n+2) { border-bottom: none; }
+  .suitable-dot {
+    width: 8px; height: 8px;
+    background: #155e14;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .suitable-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  .suitable-item p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.55;
+  }
+
+  /* CTA */
+  .page-cta { background: #155e14; }
+  .cta-card {
+    background: rgba(210,255,170,0.06);
+    border: 1px solid rgba(210,255,170,0.12);
+    border-radius: 24px;
+    padding: 56px 64px;
+    text-align: center;
+  }
+  .cta-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .cta-card p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.55);
+    margin-bottom: 32px;
+  }
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d2ffaa;
+    color: #155e14;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary-light:hover {
+    background: #bff598;
+    transform: translateY(-2px);
+  }
+  .btn-ghost-light {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(246,246,233,0.5);
+    transition: color 0.2s;
+  }
+  .btn-ghost-light:hover { color: #f6f6e9; }
+
+  @media (max-width: 900px) {
+    .page-hero { padding: 110px 24px 60px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .stack-inner { grid-template-columns: 1fr; gap: 36px; }
+    .suitable-grid { grid-template-columns: 1fr; }
+    .suitable-item { border-right: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+    .cta-card { padding: 40px 28px; }
+  }
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+</style>

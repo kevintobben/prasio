@@ -1,0 +1,218 @@
+---
+// Navbar.astro — Prasio navigatiebalk
+const navLinks = [
+  { href: '/over',     label: 'Over' },
+  { href: '/diensten', label: 'Diensten' },
+  { href: '/prijzen',  label: 'Prijzen' },
+  { href: '/projecten', label: 'Projecten' },
+  { href: '/contact',     label: 'Contact' },
+];
+
+const { currentPath = '' } = Astro.props;
+---
+
+<nav id="navbar">
+  <div class="nav-inner container">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 30 30" fill="none">
+        <path d="M15 2L27 8.5V21.5L15 28L3 21.5V8.5Z" stroke="#155e14" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <text x="15" y="20" text-anchor="middle" font-family="Outfit" font-size="11" font-weight="600" fill="#155e14">P</text>
+      </svg>
+      Prasio
+    </a>
+
+    <ul class="nav-links">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class={currentPath.startsWith(link.href) ? 'active' : ''}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a href="/contact" class="nav-cta">
+      Start een project
+    </a>
+
+    <!-- Hamburger (mobiel) -->
+    <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobiel menu -->
+<div class="nav-mobile" id="navMobile" aria-hidden="true">
+  {navLinks.map(link => (
+    <a href={link.href}>{link.label}</a>
+  ))}
+  <a href="/contact" class="mobile-cta">Start een project →</a>
+</div>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 300;
+    padding: 0 48px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(18px) saturate(1.6);
+    background: rgba(246, 246, 233, 0.9);
+    border-bottom: 1px solid rgba(21, 94, 20, 0.1);
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(246, 246, 233, 0.97);
+    box-shadow: 0 1px 24px rgba(21, 94, 20, 0.08);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--f-d);
+    font-weight: 800;
+    font-size: 19px;
+    letter-spacing: -0.025em;
+    color: var(--dark);
+  }
+
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 400;
+    color: #6b7c6e;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #155e14;
+  }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: #155e14;
+    border-radius: 2px;
+  }
+
+  .nav-cta {
+    background: #155e14;
+    color: #d2ffaa;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 20px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    background: #0e4a0d;
+    transform: translateY(-1px);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px; height: 2px;
+    background: #155e14;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: rgba(246, 246, 233, 0.98);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(21, 94, 20, 0.1);
+    padding: 24px 32px 32px;
+    z-index: 299;
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav-mobile.open {
+    display: flex;
+  }
+  .nav-mobile a {
+    font-size: 16px;
+    font-weight: 400;
+    color: #155e14;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(21, 94, 20, 0.1);
+    transition: color 0.2s;
+  }
+  .nav-mobile a:last-child { border-bottom: none; }
+  .nav-mobile a:hover { color: #457d58; }
+  .nav-mobile .mobile-cta {
+    font-weight: 500;
+    color: #155e14;
+    margin-top: 8px;
+    border-bottom: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  // Scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar?.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Hamburger menu
+  const toggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('navMobile');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu?.setAttribute('aria-hidden', String(!isOpen));
+  });
+
+  // Sluit menu bij link klik
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

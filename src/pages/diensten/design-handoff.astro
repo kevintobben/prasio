@@ -1,0 +1,426 @@
+---
+// pages/diensten/design-handoff.astro
+import Layout from '../../layouts/Layout.astro';
+
+const requirements = [
+  { icon: '🗂️', label: 'Georganiseerde lagen', desc: 'Frames, groepen en componenten hebben duidelijke namen — geen "Rectangle 47".' },
+  { icon: '🎨', label: 'Design tokens', desc: 'Kleuren, typografie en spacing als Figma variabelen — zodat wij direct tokens kunnen exporteren.' },
+  { icon: '📐', label: 'Auto-layout', desc: 'Gebruik Figma Auto Layout consequent — het geeft ons inzicht in hoe componenten schalen.' },
+  { icon: '📱', label: 'Meerdere breakpoints', desc: 'Desktop + tablet + mobiel uitgewerkt voor de critical path — of een duidelijke brief welke wij uitwerken.' },
+  { icon: '✅', label: 'States & interacties', desc: 'Hover, focus, disabled, error states — eventueel als Figma prototype of als beschrijving.' },
+  { icon: '📋', label: 'Stijlgids in het bestand', desc: 'Componenten in een aparte pagina met varianten — zodat wij precies zien wat wanneer inzetbaar is.' },
+];
+---
+
+<Layout
+  title="Design Handoff"
+  description="Prasio is specialist in design handoff. Figma-bestand aanleveren, wij bouwen het pixel-perfect in code."
+>
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="glow glow-1"></div>
+    <div class="container">
+      <div class="breadcrumb reveal">
+        <a href="/diensten">Diensten</a>
+        <span>→</span>
+        <span>Design Handoff</span>
+      </div>
+      <div class="hero-content reveal d1">
+        <div class="service-badge">
+          <span class="badge-num">03</span>
+          <span>Design Handoff</span>
+        </div>
+        <h1>Figma in.<br><span>Code uit.</span></h1>
+        <p class="hero-sub">
+          Jij — of je designbureau — levert het Figma-bestand. Prasio zorgt dat elke pixel, elk component en elke interactie exact klopt in de browser. Geen interpretatie. Geen verrassingen.
+        </p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn-primary">Start handoff</a>
+          <a href="/prijzen" class="btn-secondary">Bekijk tarieven</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wat wij nodig hebben -->
+  <section class="requirements-section s-pad">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-label">Figma checklist</div>
+        <h2 class="sec-title">Wat een goed<br><span>handoff-bestand heeft.</span></h2>
+        <p class="sec-sub" style="margin-bottom:48px;">
+          Hoe beter het Figma-bestand, hoe sneller en goedkoper de ontwikkeling. Hieronder onze standaard checklist.
+        </p>
+      </div>
+      <div class="req-grid">
+        {requirements.map((r, i) => (
+          <div class={`req-card reveal d${i % 3}`}>
+            <span class="req-icon">{r.icon}</span>
+            <h3>{r.label}</h3>
+            <p>{r.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="req-footer reveal">
+        <p>Jouw Figma-bestand voldoet niet aan alles? Geen probleem — we bespreken het tijdens de intake en stellen samen een plan op.</p>
+        <a href="/contact" class="btn-ghost">Bespreek jouw bestand →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="workflow-section s-pad">
+    <div class="container">
+      <div class="workflow-inner reveal">
+        <div>
+          <div class="sec-label">Het proces</div>
+          <h2 class="sec-title">Van Figma<br><span>naar live.</span></h2>
+        </div>
+        <div class="workflow-steps">
+          {[
+            {
+              n: '01',
+              title: 'Figma review',
+              desc: 'We doorlopen het bestand samen. Onduidelijkheden of ontbrekende states bespreken we proactief — zodat er geen vertraging ontstaat tijdens development.',
+            },
+            {
+              n: '02',
+              title: 'Token extractie',
+              desc: 'Kleuren, typografie, spacing en border-radii worden omgezet naar CSS custom properties of design tokens. Consistent door de hele codebase.',
+            },
+            {
+              n: '03',
+              title: 'Component-gedreven bouwen',
+              desc: 'We bouwen van atom naar page — knop, card, sectie, pagina. Elk component werkt op alle breakpoints.',
+            },
+            {
+              n: '04',
+              title: 'Pixel-check',
+              desc: 'Overlay van design vs browser. Afwijkingen groter dan 2px zijn een blocker. We leveren pas op als het klopt.',
+            },
+          ].map(step => (
+            <div class="wf-step">
+              <div class="wf-num">{step.n}</div>
+              <div>
+                <h4>{step.title}</h4>
+                <p>{step.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geschikt voor -->
+  <section class="suitable-section s-pad">
+    <div class="container reveal">
+      <div class="sec-label">Wie werkt met ons</div>
+      <h2 class="sec-title" style="margin-bottom:36px;">Design handoff is<br><span>voor iedereen.</span></h2>
+      <div class="suitable-grid">
+        {[
+          {
+            title: 'Designbureaus',
+            desc: 'Jij doet het ontwerp, wij doen de code. Geen gedoe met development capaciteit — jij levert, wij bouwen. Ideaal als structurele partner.',
+            badge: 'Partnership',
+          },
+          {
+            title: 'Startups & scale-ups',
+            desc: 'Jullie hebben een designer maar geen front-end developer. Prasio vult die rol — met dezelfde kwaliteitsstandaard als een intern teamlid.',
+            badge: 'Uitbreiding',
+          },
+          {
+            title: 'Zelfstandige designers',
+            desc: 'Jij hebt een klant met een mooi ontwerp maar de klant wil ook development. Samen leveren we een completer pakket aan.',
+            badge: 'Samenwerking',
+          },
+        ].map(item => (
+          <div class="suitable-card">
+            <span class="suitable-badge">{item.badge}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="page-cta s-pad">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Figma-bestand klaar?<br>Stuur het op.</h2>
+        <p>We bekijken het bestand gratis en geven binnen één werkdag een eerlijke inschatting.</p>
+        <div class="cta-actions">
+          <a href="/contact" class="btn-primary-light">Bestand opsturen</a>
+          <a href="/diensten" class="btn-ghost-light">← Alle diensten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(150deg, #0e3d0d 0%, #155e14 55%, #1e5c1d 100%);
+    padding: 130px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow-1 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(210,255,170,0.08) 0%, transparent 70%);
+    top: -150px; right: -80px;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(36px,28px) scale(1.06); }
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(210,255,170,0.45);
+    margin-bottom: 28px;
+  }
+  .breadcrumb a { transition: color 0.2s; }
+  .breadcrumb a:hover { color: #d2ffaa; }
+
+  .service-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(210,255,170,0.6);
+    margin-bottom: 20px;
+  }
+  .badge-num {
+    width: 22px; height: 22px;
+    background: rgba(210,255,170,0.12);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .hero-content h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero-content h1 span { color: #d2ffaa; }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.6);
+    line-height: 1.65;
+    max-width: 500px;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Requirements */
+  .requirements-section { background: #f6f6e9; }
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .req-card {
+    background: #fff;
+    border: 1px solid rgba(21,94,20,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .req-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(21,94,20,0.08);
+  }
+  .req-icon { font-size: 22px; display: block; margin-bottom: 14px; }
+  .req-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .req-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+  }
+
+  .req-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 28px;
+    background: rgba(21,94,20,0.04);
+    border: 1px solid rgba(21,94,20,0.1);
+    border-radius: 14px;
+    flex-wrap: wrap;
+  }
+  .req-footer p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.55;
+    max-width: 520px;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #155e14;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 10px; }
+
+  /* Workflow */
+  .workflow-section { background: #fff; }
+  .workflow-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .workflow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .wf-step {
+    display: flex;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(21,94,20,0.08);
+    align-items: flex-start;
+  }
+  .wf-step:last-child { border-bottom: none; }
+  .wf-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(21,94,20,0.3);
+    padding-top: 2px;
+    flex-shrink: 0;
+    width: 28px;
+  }
+  .wf-step h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  .wf-step p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+  }
+
+  /* Suitable */
+  .suitable-section { background: #f6f6e9; }
+  .suitable-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .suitable-card {
+    background: #fff;
+    border: 1px solid rgba(21,94,20,0.08);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: transform 0.25s;
+  }
+  .suitable-card:hover { transform: translateY(-4px); }
+  .suitable-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #457d58;
+    background: rgba(69,125,88,0.08);
+    border: 1px solid rgba(69,125,88,0.15);
+    border-radius: 100px;
+    padding: 4px 10px;
+    margin-bottom: 16px;
+  }
+  .suitable-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .suitable-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .page-cta { background: #155e14; }
+  .cta-card {
+    background: rgba(210,255,170,0.06);
+    border: 1px solid rgba(210,255,170,0.12);
+    border-radius: 24px;
+    padding: 56px 64px;
+    text-align: center;
+  }
+  .cta-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .cta-card p { font-size: 15px; font-weight: 300; color: rgba(246,246,233,0.55); margin-bottom: 32px; }
+  .cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; background: #155e14; color: #d2ffaa; font-size: 14px; font-weight: 500; padding: 13px 26px; border-radius: 100px; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: #0e4a0d; transform: translateY(-2px); }
+  .btn-secondary { display: inline-flex; background: transparent; color: #155e14; font-size: 14px; font-weight: 400; padding: 12px 24px; border-radius: 100px; border: 1.5px solid rgba(21,94,20,0.2); transition: all 0.2s; }
+  .btn-secondary:hover { border-color: #155e14; transform: translateY(-2px); }
+  .btn-primary-light { display: inline-flex; background: #d2ffaa; color: #155e14; font-size: 14px; font-weight: 600; padding: 13px 26px; border-radius: 100px; transition: background 0.2s, transform 0.2s; }
+  .btn-primary-light:hover { background: #bff598; transform: translateY(-2px); }
+  .btn-ghost-light { font-size: 14px; font-weight: 400; color: rgba(246,246,233,0.5); transition: color 0.2s; }
+  .btn-ghost-light:hover { color: #f6f6e9; }
+
+  @media (max-width: 900px) {
+    .page-hero { padding: 110px 24px 60px; }
+    .req-grid, .suitable-grid { grid-template-columns: 1fr 1fr; }
+    .workflow-inner { grid-template-columns: 1fr; gap: 40px; }
+    .cta-card { padding: 40px 24px; }
+  }
+  @media (max-width: 600px) {
+    .req-grid, .suitable-grid { grid-template-columns: 1fr; }
+  }
+</style>

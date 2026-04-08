@@ -1,0 +1,501 @@
+---
+// pages/prijzen.astro
+import Layout from '../layouts/Layout.astro';
+
+const pakketten = [
+  {
+    name: 'Starter',
+    tagline: 'Voor kleine projecten',
+    price: '1.500',
+    priceNote: 'vanaf',
+    accent: false,
+    features: [
+      'Tot 5 pagina\'s',
+      'Responsive design (desktop + mobiel)',
+      'Gebouwd in Astro.js',
+      'Basis SEO-optimalisatie',
+      'Contactformulier',
+      'Deploy op jouw hosting',
+      '1 revisieronde',
+    ],
+    notIncluded: ['CMS-integratie', 'Animaties & micro-interacties', 'Sub-pages per dienst'],
+    cta: 'Start een gesprek',
+    href: '/contact',
+  },
+  {
+    name: 'Studio',
+    tagline: 'Meest gekozen',
+    price: '3.500',
+    priceNote: 'vanaf',
+    accent: true,
+    features: [
+      'Tot 12 pagina\'s',
+      'Responsive (desktop + tablet + mobiel)',
+      'Figma design handoff inbegrepen',
+      'CMS-integratie (Payload / Sanity)',
+      'SEO: sitemap, structured data, meta',
+      'Animaties & scroll-effecten',
+      'Contactformulier + bevestigingsmail',
+      '3 revisierondes',
+      '1 maand gratis onderhoud',
+    ],
+    notIncluded: [],
+    cta: 'Start een project',
+    href: '/contact',
+  },
+  {
+    name: 'Maatwerk',
+    tagline: 'Web-apps & complexe projecten',
+    price: 'Op aanvraag',
+    priceNote: '',
+    accent: false,
+    features: [
+      'Onbeperkt aantal pagina\'s',
+      'React / Vue web-applicaties',
+      'API-integraties (REST, GraphQL, tRPC)',
+      'Auth & gebruikersbeheer',
+      'Design system opbouw',
+      'Performance & Lighthouse audit',
+      'Langdurig onderhoud mogelijk',
+    ],
+    notIncluded: [],
+    cta: 'Bespreek jouw project',
+    href: '/contact',
+  },
+];
+
+const addons = [
+  { name: 'Extra pagina', price: '€ 180 / pagina' },
+  { name: 'Meertalige site (i18n)', price: 'Vanaf € 400' },
+  { name: 'Google Analytics 4 + events', price: '€ 150' },
+  { name: 'Cookie-consent (GDPR)', price: '€ 120' },
+  { name: 'Performance audit & optimalisatie', price: 'Vanaf € 300' },
+  { name: 'Maandelijks onderhoud', price: '€ 80 / maand' },
+  { name: 'CMS-training sessie (1 uur)', price: '€ 75' },
+  { name: 'Design review & advies', price: '€ 95 / uur' },
+];
+---
+
+<Layout
+  title="Prijzen"
+  description="Duidelijke tarieven voor websites, web applicaties en design handoff. Geen verrassingen, transparante prijzen."
+>
+  <!-- Hero -->
+  <section class="pricing-hero">
+    <div class="glow glow-1"></div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Tarieven</div>
+        <h1>
+          Transparante prijzen.<br>
+          <span>Geen verrassingen.</span>
+        </h1>
+        <p class="hero-sub">
+          Vaste projectprijzen voor duidelijkheid vooraf. Uurtarief van <strong>€ 85 / uur</strong> voor losse opdrachten. Alles bespreekbaar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pakketten -->
+  <section class="pakketten-section s-pad">
+    <div class="container">
+      <div class="pakketten-grid">
+        {pakketten.map((p, i) => (
+          <div class={`pakket-card reveal d${i} ${p.accent ? 'accent' : ''}`}>
+            {p.accent && <div class="popular-badge">Populairste keuze</div>}
+            <div class="pakket-header">
+              <div class="pakket-name">{p.name}</div>
+              <div class="pakket-tagline">{p.tagline}</div>
+            </div>
+            <div class="pakket-price">
+              {p.priceNote && <span class="price-note">{p.priceNote}</span>}
+              <span class="price-amount">
+                {p.price !== 'Op aanvraag' ? `€ ${p.price}` : p.price}
+              </span>
+            </div>
+            <a href={p.href} class={`pakket-cta ${p.accent ? 'cta-accent' : ''}`}>
+              {p.cta}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <div class="pakket-features">
+              {p.features.map(f => (
+                <div class="feature-item included">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  {f}
+                </div>
+              ))}
+              {p.notIncluded.map(f => (
+                <div class="feature-item not-included">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                  {f}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Add-ons -->
+  <section class="addons-section s-pad">
+    <div class="container">
+      <div class="addons-inner">
+        <div class="reveal">
+          <div class="sec-label">Extra's</div>
+          <h2 class="sec-title">Uitbreidingen &<br><span>losse diensten.</span></h2>
+          <p class="sec-sub">Alles wat boven op een pakket of als losstaande opdracht kan.</p>
+        </div>
+        <div class="addons-grid reveal">
+          {addons.map(a => (
+            <div class="addon-item">
+              <span class="addon-name">{a.name}</span>
+              <span class="addon-price">{a.price}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section s-pad">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-label">Veelgestelde vragen</div>
+        <h2 class="sec-title" style="margin-bottom:40px;">Prijzen & <span>afspraken.</span></h2>
+      </div>
+      <div class="faq-grid">
+        {[
+          {
+            q: 'Wat is het betalingsschema?',
+            a: '50% bij akkoord, 50% bij oplevering. Bij grotere projecten hanteren we 30/40/30 op basis van mijlpalen.',
+          },
+          {
+            q: 'Kan ik ook op uurbasis werken?',
+            a: 'Ja. Mijn uurtarief is € 85 excl. btw. Ideaal voor kleine aanpassingen, extra features of doorlopende samenwerking.',
+          },
+          {
+            q: 'Lever ik ook hosting?',
+            a: 'Nee — maar ik help je opzetten. Prasio deployt op jouw Vercel, Netlify, of een eigen VPS. Ik adviseer over de beste optie voor jouw situatie.',
+          },
+          {
+            q: 'Kan ik na oplevering zelf aanpassingen doen?',
+            a: 'Ja, bij gebruik van een CMS kun je content zelf beheren. Voor code-aanpassingen bied ik een onderhoudsabonnement aan.',
+          },
+          {
+            q: 'Wat als het project groter wordt tijdens de bouw?',
+            a: 'Scope-creep bespreken we direct. Extra werk buiten de originele scope wordt opgevoerd als change request met aparte offerte — geen verrassingen achteraf.',
+          },
+          {
+            q: 'Bied je garantie na oplevering?',
+            a: 'Ja, 30 dagen gratis bugfixes na oplevering. Structurele wijzigingen of nieuwe features vallen onder onderhoud of een nieuw project.',
+          },
+        ].map((item, i) => (
+          <div class={`faq-item reveal d${i % 2}`}>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pricing-cta s-pad">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2>Nog niet zeker welk pakket<br>bij je past?</h2>
+        <p>Plan een gratis kennismakingsgesprek. We kijken samen naar je wensen en ik geef een eerlijke offerte.</p>
+        <a href="/contact" class="btn-primary">Plan een gesprek</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero */
+  .pricing-hero {
+    background: linear-gradient(150deg, #0e3d0d 0%, #155e14 55%, #1e5c1d 100%);
+    padding: 130px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(210,255,170,0.08) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(36px,28px) scale(1.06); }
+  }
+
+  .hero-content { max-width: 640px; }
+  .hero-content h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero-content h1 span { color: #d2ffaa; }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.6);
+    line-height: 1.65;
+    max-width: 520px;
+  }
+  .hero-sub strong { font-weight: 600; color: rgba(246,246,233,0.85); }
+
+  /* Pakketten */
+  .pakketten-section { background: #f6f6e9; }
+  .pakketten-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .pakket-card {
+    background: #fff;
+    border: 1.5px solid rgba(21,94,20,0.1);
+    border-radius: 22px;
+    padding: 36px 28px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .pakket-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(21,94,20,0.1);
+  }
+  .pakket-card.accent {
+    background: #155e14;
+    border-color: #155e14;
+    transform: scale(1.02);
+  }
+  .pakket-card.accent:hover { transform: scale(1.02) translateY(-6px); }
+
+  .popular-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #d2ffaa;
+    color: #155e14;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .pakket-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .accent .pakket-name { color: #f6f6e9; }
+
+  .pakket-tagline {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    margin-bottom: 24px;
+  }
+  .accent .pakket-tagline { color: rgba(210,255,170,0.55); }
+
+  .pakket-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .price-note {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7c6e;
+  }
+  .accent .price-note { color: rgba(210,255,170,0.5); }
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #155e14;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .accent .price-amount { color: #d2ffaa; }
+
+  .pakket-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(21,94,20,0.07);
+    color: #155e14;
+    border: 1.5px solid rgba(21,94,20,0.15);
+    margin-bottom: 28px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .pakket-cta:hover { background: rgba(21,94,20,0.12); transform: translateY(-1px); }
+  .pakket-cta.cta-accent {
+    background: #d2ffaa;
+    color: #155e14;
+    border-color: #d2ffaa;
+  }
+  .pakket-cta.cta-accent:hover { background: #bff598; }
+
+  .pakket-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid rgba(21,94,20,0.08);
+    padding-top: 24px;
+  }
+  .accent .pakket-features { border-color: rgba(210,255,170,0.1); }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.45;
+  }
+  .feature-item svg { flex-shrink: 0; margin-top: 2px; }
+  .feature-item.included { color: #4a5a4d; }
+  .feature-item.included svg { color: #155e14; }
+  .accent .feature-item.included { color: rgba(246,246,233,0.75); }
+  .accent .feature-item.included svg { color: #d2ffaa; }
+  .feature-item.not-included { color: #aab4a8; }
+  .feature-item.not-included svg { color: #c8d4c6; }
+
+  /* Add-ons */
+  .addons-section { background: #fff; }
+  .addons-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .addons-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .addon-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(21,94,20,0.06);
+  }
+  .addon-item:last-child { border-bottom: none; }
+  .addon-name {
+    font-size: 14px;
+    font-weight: 300;
+    color: #4a5a4d;
+  }
+  .addon-price {
+    font-size: 13px;
+    font-weight: 500;
+    color: #155e14;
+  }
+
+  /* FAQ */
+  .faq-section { background: #f6f6e9; }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid rgba(21,94,20,0.08);
+    border-radius: 16px;
+    padding: 28px 24px;
+  }
+  .faq-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+  .faq-item p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.65;
+  }
+
+  /* CTA */
+  .pricing-cta { background: #155e14; }
+  .cta-inner {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .cta-inner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .cta-inner p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.55);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #d2ffaa;
+    color: #155e14;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: #bff598; transform: translateY(-2px); }
+
+  @media (max-width: 960px) {
+    .pricing-hero { padding: 110px 24px 60px; }
+    .pakketten-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    .pakket-card.accent { transform: scale(1); }
+    .addons-inner { grid-template-columns: 1fr; gap: 36px; }
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+</style>

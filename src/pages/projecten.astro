@@ -1,0 +1,371 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Werk — Prasio" description="Projecten gebouwd door Prasio.">
+  <!-- ═══ HERO ═══ -->
+    <section class="projecten-hero">
+        <div class="glow glow-1"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <div class="eyebrow">Projecten</div>
+                <h1>
+                    Projecten die<br>
+                    <span>spreken voor zich.</span>
+                </h1>
+            </div>
+        </div>
+    </section>
+
+
+    <hr class="divider">
+
+  <!-- ═══ WORK GRID ═══ -->
+  <section class="work-section">
+    <div class="container">
+      <div class="work-grid">
+        {[1,2,3,4].map((i) => (
+          <div class="proj-card reveal">
+            <div class="proj-visual" style={`background:linear-gradient(135deg, ${i % 2 === 0 ? '#d2ffaa, #f1c0b9' : '#d2ffaa, #f1c0b9'});`}>
+              <div class="proj-placeholder">Project {i}</div>
+            </div>
+            <div class="proj-info">
+              <div class="proj-tags">
+                <span class="tag">Figma to Code</span>
+                <span class="tag">Web App</span>
+              </div>
+              <div class="proj-name">Projectnaam {i}</div>
+              <p class="proj-desc">Een korte beschrijving van dit project en wat er gebouwd is voor de klant.</p>
+              <a href="#" class="proj-link">Bekijk project</a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cta-block reveal d2">
+        <p>Jouw project hier?</p>
+        <a href="/contact" class="btn btn-primary">Start een samenwerking →</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+  .projecten-hero {
+      background: linear-gradient(150deg, #0e3d0d 0%, #155e14 55%, #1e5c1d 100%);
+      padding: 130px 48px 80px;
+      position: relative;
+      overflow: hidden;
+  }
+  .glow-1 {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(210,255,170,0.08) 0%, transparent 70%);
+      top: -200px; right: -100px;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(36px,28px) scale(1.06); }
+  }
+
+  .hero-content { max-width: 640px; }
+  .hero-content h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 800;
+      color: #f6f6e9;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+  }
+  .hero-content h1 span { color: #d2ffaa; }
+  .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(246,246,233,0.6);
+      line-height: 1.65;
+      max-width: 520px;
+  }
+  .hero-sub strong { font-weight: 600; color: rgba(246,246,233,0.85); }
+
+  /* ═══════════════════════════════════════
+     WORK SECTION
+  ═══════════════════════════════════════ */
+  .work-section {
+    background: var(--cream);
+    padding: 80px 0 120px;
+  }
+
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-bottom: 0;
+  }
+
+  .proj-card {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--dark);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    cursor: pointer;
+    border: 1px solid rgba(21, 94, 20, 0.2);
+  }
+
+  .proj-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 64px rgba(21, 94, 20, 0.15);
+  }
+
+  .proj-visual {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .proj-placeholder {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--black);
+    letter-spacing: 0.08em;
+  }
+
+  .proj-info {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proj-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    background: rgba(210, 255, 170, 0.15);
+    color: var(--light);
+    padding: 5px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  .proj-name {
+    font-family: var(--f-d);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .proj-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(246, 246, 233, 0.65);
+    line-height: 1.65;
+    margin-bottom: 24px;
+    flex-grow: 1;
+  }
+
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--light);
+    transition: gap 0.2s;
+    align-self: flex-start;
+  }
+
+  .proj-link:hover {
+    gap: 10px;
+  }
+
+  .proj-link::after {
+    content: '→';
+  }
+
+  /* ═══════════════════════════════════════
+     CTA BLOCK
+  ═══════════════════════════════════════ */
+  .cta-block {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 80px;
+  }
+
+  .cta-block p {
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--f-b);
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 100px;
+    padding: 13px 28px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    border: none;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  .btn-primary:hover {
+    background: #c2f59a;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(210, 255, 170, 0.35);
+  }
+
+  /* ═══════════════════════════════════════
+     REVEAL ANIMATION
+  ═══════════════════════════════════════ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .d1 {
+    transition-delay: 0.1s;
+  }
+
+  .d2 {
+    transition-delay: 0.2s;
+  }
+
+  /* ═══════════════════════════════════════
+     DIVIDER
+  ═══════════════════════════════════════ */
+  .divider {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .hero {
+      padding: 120px 32px 80px;
+    }
+
+    .hero-wrap {
+      padding: 0;
+    }
+
+    .work-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .container {
+      padding: 0 32px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: 100px 24px 60px;
+      min-height: 50vh;
+    }
+
+    .hero-wrap {
+      padding: 0;
+    }
+
+    .work-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .container {
+      padding: 0 24px;
+    }
+
+    .work-section {
+      padding: 60px 0 80px;
+    }
+
+    .cta-block {
+      margin-top: 60px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 80px 20px 50px;
+      min-height: auto;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+    }
+
+    .hero-wrap {
+      padding: 0;
+    }
+
+    .container {
+      padding: 0 20px;
+    }
+
+    .proj-info {
+      padding: 24px;
+    }
+
+    .proj-visual {
+      height: 200px;
+    }
+
+    .work-section {
+      padding: 50px 0 60px;
+    }
+  }
+</style>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>
+

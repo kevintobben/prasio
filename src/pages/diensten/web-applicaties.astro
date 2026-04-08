@@ -1,0 +1,345 @@
+---
+// pages/diensten/web-applicaties.astro
+import Layout from '../../layouts/Layout.astro';
+
+const capabilities = [
+  { title: 'Complexe UI/UX', desc: 'Dashboards, datavisualisaties, multistep flows, drag-and-drop interfaces — wij bouwen het.' },
+  { title: 'React & Vue', desc: 'Component-driven development met TypeScript. Herbruikbare, testbare componenten die meegroeien.' },
+  { title: 'API-integraties', desc: 'Koppeling met REST APIs, tRPC, GraphQL of third-party diensten zoals Stripe, SendGrid of Supabase.' },
+  { title: 'State management', desc: 'Zustand, TanStack Query of Redux — afhankelijk van de complexiteit en schaalbaarheid die jij nodig hebt.' },
+  { title: 'Auth & security', desc: 'Veilige authenticatie via Supabase Auth, NextAuth of custom JWT — conform best practices.' },
+  { title: 'Performance', desc: 'Code splitting, lazy loading, optimistische updates — een app die snel voelt, ook bij grote datasets.' },
+];
+---
+
+<Layout
+  title="Web Applicaties"
+  description="Prasio bouwt complexe front-end web applicaties in React en Vue. Van dashboard tot klantportaal — altijd vanuit jouw design."
+>
+  <!-- Hero -->
+  <section class="page-hero">
+    <div class="glow glow-1"></div>
+    <div class="container">
+      <div class="breadcrumb reveal">
+        <a href="/diensten">Diensten</a>
+        <span>→</span>
+        <span>Web Applicaties</span>
+      </div>
+      <div class="hero-content reveal d1">
+        <div class="service-badge">
+          <span class="badge-num">02</span>
+          <span>Web Applicaties</span>
+        </div>
+        <h1>Front-end die<br><span>écht schaalt.</span></h1>
+        <p class="hero-sub">
+          Van SaaS-dashboard tot intern klantportaal. Prasio bouwt de front-end van web-applicaties die complex mogen zijn — en toch eenvoudig aanvoelen voor de gebruiker.
+        </p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn-primary">Start een gesprek</a>
+          <a href="/prijzen" class="btn-secondary">Bekijk tarieven</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="capabilities-section s-pad">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="sec-label">Wat we bouwen</div>
+        <h2 class="sec-title">Front-end expertise,<br><span>breed en diep.</span></h2>
+        <p class="sec-sub">We doen alleen front-end — maar we doen het goed. Van pixel tot performance.</p>
+      </div>
+      <div class="cap-grid">
+        {capabilities.map((c, i) => (
+          <div class={`cap-card reveal d${i % 3}`}>
+            <div class="cap-line"></div>
+            <h3>{c.title}</h3>
+            <p>{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Samenwerking model -->
+  <section class="collab-section s-pad">
+    <div class="container">
+      <div class="collab-inner reveal">
+        <div>
+          <div class="sec-label">Hoe we samenwerken</div>
+          <h2 class="sec-title">Jij levert de backend.<br><span>Wij bouwen de UI.</span></h2>
+          <p class="sec-sub" style="margin-bottom:28px;">
+            Prasio werkt als front-end partner naast jouw development team, je backend developer, of als zelfstandige front-end bij een designbureau. We glijden in elk team.
+          </p>
+          <ul class="collab-list">
+            {[
+              'API contract + Figma → wij leveren de volledige front-end',
+              'Samenwerking met jouw back-end developer',
+              'Component libraries aansluiten op jouw design system',
+              'Code reviews en pair-programming sessies',
+            ].map(item => (
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="collab-visual">
+          <div class="visual-card vc-1">
+            <div class="vc-label">Front-end</div>
+            <div class="vc-stack">
+              <span>React</span><span>TypeScript</span><span>Tailwind</span>
+            </div>
+          </div>
+          <div class="visual-arrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </div>
+          <div class="visual-card vc-2">
+            <div class="vc-label">API</div>
+            <div class="vc-stack">
+              <span>REST</span><span>tRPC</span><span>GraphQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="page-cta s-pad">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Een web-app project<br>in de planning?</h2>
+        <p>Stuur een briefing — we kijken samen naar de scope en aanpak.</p>
+        <div class="cta-actions">
+          <a href="/contact" class="btn-primary-light">Start een gesprek</a>
+          <a href="/diensten" class="btn-ghost-light">← Alle diensten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(150deg, #0e3d0d 0%, #155e14 55%, #1e5c1d 100%);
+    padding: 130px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow-1 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(210,255,170,0.08) 0%, transparent 70%);
+    top: -150px; right: -80px;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(36px,28px) scale(1.06); }
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(210,255,170,0.45);
+    margin-bottom: 28px;
+  }
+  .breadcrumb a { transition: color 0.2s; }
+  .breadcrumb a:hover { color: #d2ffaa; }
+
+  .service-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(210,255,170,0.6);
+    margin-bottom: 20px;
+  }
+  .badge-num {
+    width: 22px; height: 22px;
+    background: rgba(210,255,170,0.12);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+
+  .hero-content h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero-content h1 span { color: #d2ffaa; }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.6);
+    line-height: 1.65;
+    max-width: 500px;
+    margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Capabilities */
+  .capabilities-section { background: #f6f6e9; }
+  .section-head { margin-bottom: 48px; }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(21,94,20,0.1);
+    border: 1px solid rgba(21,94,20,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .cap-card {
+    background: #fff;
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+  .cap-card:hover { background: #f9fdf5; }
+  .cap-line {
+    width: 28px; height: 3px;
+    background: #155e14;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+  .cap-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+  .cap-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+  }
+
+  /* Collab */
+  .collab-section { background: #fff; }
+  .collab-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .collab-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .collab-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 300;
+    color: #4a5a4d;
+    line-height: 1.5;
+  }
+  .collab-list li svg { color: #155e14; flex-shrink: 0; margin-top: 2px; }
+
+  .collab-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .visual-card {
+    background: #f6f6e9;
+    border: 1px solid rgba(21,94,20,0.12);
+    border-radius: 16px;
+    padding: 24px 20px;
+    flex: 1;
+  }
+  .vc-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(21,94,20,0.5);
+    margin-bottom: 12px;
+  }
+  .vc-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vc-stack span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #155e14;
+    background: rgba(21,94,20,0.07);
+    border-radius: 6px;
+    padding: 5px 10px;
+    display: block;
+  }
+  .visual-arrow { color: rgba(21,94,20,0.3); flex-shrink: 0; }
+
+  /* CTA */
+  .page-cta { background: #155e14; }
+  .cta-card {
+    background: rgba(210,255,170,0.06);
+    border: 1px solid rgba(210,255,170,0.12);
+    border-radius: 24px;
+    padding: 56px 64px;
+    text-align: center;
+  }
+  .cta-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .cta-card p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.55);
+    margin-bottom: 32px;
+  }
+  .cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #155e14; color: #d2ffaa; font-size: 14px; font-weight: 500; padding: 13px 26px; border-radius: 100px; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: #0e4a0d; transform: translateY(-2px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #155e14; font-size: 14px; font-weight: 400; padding: 12px 24px; border-radius: 100px; border: 1.5px solid rgba(21,94,20,0.2); transition: border-color 0.2s, transform 0.2s; }
+  .btn-secondary:hover { border-color: #155e14; transform: translateY(-2px); }
+  .btn-primary-light { display: inline-flex; align-items: center; background: #d2ffaa; color: #155e14; font-size: 14px; font-weight: 600; padding: 13px 26px; border-radius: 100px; transition: background 0.2s, transform 0.2s; }
+  .btn-primary-light:hover { background: #bff598; transform: translateY(-2px); }
+  .btn-ghost-light { font-size: 14px; font-weight: 400; color: rgba(246,246,233,0.5); transition: color 0.2s; }
+  .btn-ghost-light:hover { color: #f6f6e9; }
+
+  @media (max-width: 900px) {
+    .page-hero { padding: 110px 24px 60px; }
+    .cap-grid { grid-template-columns: 1fr 1fr; }
+    .collab-inner { grid-template-columns: 1fr; gap: 40px; }
+    .cta-card { padding: 40px 24px; }
+  }
+  @media (max-width: 600px) {
+    .cap-grid { grid-template-columns: 1fr; }
+  }
+</style>

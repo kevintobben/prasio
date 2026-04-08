@@ -1,0 +1,497 @@
+---
+// pages/over.astro
+import Layout from '../layouts/Layout.astro';
+
+const values = [
+  { icon: '🎯', title: 'Precisie boven snelheid', desc: 'Liever één dag later dan één pixel naast het design. We leveren pas op als het echt klopt.' },
+  { icon: '🤝', title: 'Geen ruis', desc: 'Korte communicatielijnen, heldere afspraken en proactief communiceren als er iets verandert.' },
+  { icon: '🔨', title: 'Build-first mentaliteit', desc: 'Minder praten, meer bouwen. We denken na, stellen de juiste vragen — en gaan dan aan de slag.' },
+  { icon: '📈', title: 'Meedenken', desc: 'Niet puur uitvoerend. We signaleren als iets beter kan en delen onze expertise actief.' },
+];
+---
+
+<Layout
+  title="Over Prasio"
+  description="Prasio is een front-end development studio gespecialiseerd in design handoff, websites en web applicaties. Opgericht door Kevin."
+>
+  <!-- Hero -->
+  <section class="over-hero">
+    <div class="glow glow-1"></div>
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Over Prasio</div>
+        <h1>
+          Front-end studio.<br>
+          <span>Design-first.</span>
+        </h1>
+        <p class="hero-sub">
+          Prasio is een front-end development studio gespecialiseerd in het omzetten van design naar code. We bouwen websites en web-applicaties die er net zo goed uitzien als het ontwerp — maar dan in de browser.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Over kevin -->
+  <section class="kevin-section s-pad">
+    <div class="container">
+      <div class="kevin-grid reveal">
+        <div class="kevin-visual">
+          <div class="gem-display">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Prasioliet gem SVG -->
+              <polygon points="100,10 180,55 180,145 100,190 20,145 20,55" fill="#155e14" opacity="0.15"/>
+              <polygon points="100,10 180,55 180,145 100,190 20,145 20,55" fill="none" stroke="#155e14" stroke-width="1.5"/>
+              <polygon points="100,10 150,55 100,80 50,55" fill="#d2ffaa" opacity="0.3"/>
+              <polygon points="100,80 150,55 180,145 100,190" fill="#155e14" opacity="0.2"/>
+              <polygon points="100,80 50,55 20,145 100,190" fill="#457d58" opacity="0.25"/>
+              <polygon points="100,80 180,145 100,190 20,145" fill="#155e14" opacity="0.1"/>
+              <circle cx="100" cy="100" r="6" fill="#d2ffaa" opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="kevin-badge">
+            <span class="badge-label">Opgericht</span>
+            <span class="badge-value">2024</span>
+          </div>
+        </div>
+        <div class="kevin-text">
+          <div class="sec-label">Het verhaal</div>
+          <h2 class="sec-title">Gebouwd op<br><span>één overtuiging.</span></h2>
+          <p>
+            Prasio is geboren uit frustratie. Te vaak zag ik prachtige designs die in de browser terugkwamen als een schaduw van zichzelf — verkeerde spacing, foutieve typografie, animaties die ontbraken.
+          </p>
+          <p>
+            De missie van Prasio is eenvoudig: pixel-perfecte implementatie van jouw design. Niet bijna, niet "goed genoeg" — exact. Dat is de standaard die we hanteren bij elk project, van marketingsite tot complexe web-applicatie.
+          </p>
+          <p>
+            We werken het liefst met designbureaus en startups die begrijpen dat development ook een vak is. Die een Figma-bestand aanleveren en terug willen zien in de browser wat ze hebben ontworpen.
+          </p>
+          <div class="kevin-stats">
+            <div class="stat">
+              <span class="stat-num">15+</span>
+              <span class="stat-label">Projecten opgeleverd</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Vaste prijs, geen verrassingen</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">< 1 dag</span>
+              <span class="stat-label">Gemiddelde reactietijd</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waarden -->
+  <section class="values-section s-pad">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-label">Hoe we werken</div>
+        <h2 class="sec-title" style="margin-bottom:40px;">Onze <span>principes.</span></h2>
+      </div>
+      <div class="values-grid">
+        {values.map((v, i) => (
+          <div class={`value-card reveal d${i}`}>
+            <span class="value-icon">{v.icon}</span>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Werkwijze -->
+  <section class="werkwijze-section s-pad" id="werkwijze">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-label">Hoe het werkt</div>
+        <h2 class="sec-title" style="margin-bottom:12px;">Van briefing <span>tot live.</span></h2>
+        <p class="sec-sub" style="margin-bottom:48px;">Vier stappen. Geen drama. Geen scope-creep.</p>
+      </div>
+      <div class="steps-grid">
+        {[
+          {
+            num: '01',
+            title: 'Intake & briefing',
+            desc: 'We bespreken je wensen, doelen, tijdlijn en bestaande design assets. Hieruit volgt een gedetailleerde offerte met vaste prijs.',
+            duration: '1-2 dagen',
+          },
+          {
+            num: '02',
+            title: 'Design review',
+            desc: 'We doorlopen het Figma-bestand samen. Ontbrekende states, onduidelijke components of technische vragen worden opgelost vóór we beginnen.',
+            duration: '1-3 dagen',
+          },
+          {
+            num: '03',
+            title: 'Development',
+            desc: 'We bouwen in sprints. Na elke sprint is er een preview-URL zodat jij meekijkt. Feedback verwerken we direct in de volgende sprint.',
+            duration: 'Afhankelijk van scope',
+          },
+          {
+            num: '04',
+            title: 'Oplevering & overdracht',
+            desc: 'Live zetten, CMS-training (indien van toepassing), documentatie en 30 dagen gratis bugfixes. Daarna optioneel onderhoud.',
+            duration: '1-2 dagen',
+          },
+        ].map((step, i) => (
+          <div class={`step-card reveal d${i}`}>
+            <div class="step-num">{step.num}</div>
+            <div class="step-body">
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+              <div class="step-duration">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                {step.duration}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="stack-section s-pad">
+    <div class="container">
+      <div class="reveal">
+        <div class="sec-label">Tools & tech</div>
+        <h2 class="sec-title" style="margin-bottom:40px;">Onze <span>stack.</span></h2>
+      </div>
+      <div class="stack-categories reveal">
+        {[
+          {
+            cat: 'Frameworks',
+            items: ['Astro.js', 'React', 'Vue.js', 'Next.js'],
+          },
+          {
+            cat: 'Styling',
+            items: ['Sass/SCSS', 'Tailwind CSS', 'Styled Components', 'CSS Modules'],
+          },
+          {
+            cat: 'Tools & infra',
+            items: ['TypeScript', 'Figma', 'Supabase', 'Vercel / Hetzner'],
+          },
+          {
+            cat: 'CMS',
+            items: ['Payload CMS', 'Sanity', 'Contentful'],
+          },
+        ].map(cat => (
+          <div class="stack-cat">
+            <div class="stack-cat-label">{cat.cat}</div>
+            <div class="stack-pills">
+              {cat.items.map(item => (
+                <span class="stack-pill">{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="over-cta s-pad">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2>Samen bouwen?</h2>
+        <p>Vertel ons over je project en we plannen een kennismakingsgesprek.</p>
+        <div class="cta-actions">
+          <a href="/contact" class="btn-primary">Start een gesprek</a>
+          <a href="/diensten" class="btn-secondary">Bekijk diensten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .over-hero {
+    background: linear-gradient(150deg, #0e3d0d 0%, #155e14 55%, #1e5c1d 100%);
+    padding: 130px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(210,255,170,0.08) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(36px,28px) scale(1.06); }
+  }
+
+  .hero-content { max-width: 640px; }
+  .hero-content h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .hero-content h1 span { color: #d2ffaa; }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.6);
+    line-height: 1.65;
+    max-width: 520px;
+  }
+
+  /* Kevin section */
+  .kevin-section { background: #f6f6e9; }
+  .kevin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .kevin-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+  }
+  .gem-display {
+    width: 220px; height: 220px;
+  }
+  .gem-display svg { width: 100%; height: 100%; }
+
+  .kevin-badge {
+    position: absolute;
+    bottom: 0; right: 0;
+    background: #155e14;
+    color: #d2ffaa;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .badge-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .badge-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .kevin-text p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #4a5a4d;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .kevin-text p:last-of-type { margin-bottom: 32px; }
+
+  .kevin-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid rgba(21,94,20,0.1);
+  }
+  .stat { display: flex; flex-direction: column; gap: 3px; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #155e14;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: #6b7c6e;
+    max-width: 120px;
+    line-height: 1.4;
+  }
+
+  /* Values */
+  .values-section { background: #fff; }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .value-card {
+    background: #f6f6e9;
+    border: 1px solid rgba(21,94,20,0.08);
+    border-radius: 16px;
+    padding: 28px 22px;
+    transition: transform 0.25s;
+  }
+  .value-card:hover { transform: translateY(-4px); }
+  .value-icon { font-size: 24px; display: block; margin-bottom: 14px; }
+  .value-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .value-card p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+  }
+
+  /* Werkwijze */
+  .werkwijze-section { background: #f6f6e9; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .step-card {
+    background: #fff;
+    border: 1px solid rgba(21,94,20,0.08);
+    border-radius: 16px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.25s;
+  }
+  .step-card:hover { transform: translateY(-4px); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(21,94,20,0.35);
+  }
+  .step-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+  .step-body p {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b7c6e;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .step-duration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #457d58;
+  }
+
+  /* Stack */
+  .stack-section { background: #fff; }
+  .stack-categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stack-cat-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(21,94,20,0.45);
+    margin-bottom: 14px;
+  }
+  .stack-pills { display: flex; flex-direction: column; gap: 8px; }
+  .stack-pill {
+    font-size: 13px;
+    font-weight: 400;
+    color: #155e14;
+    background: rgba(21,94,20,0.06);
+    border: 1px solid rgba(21,94,20,0.12);
+    border-radius: 8px;
+    padding: 7px 12px;
+    transition: background 0.2s;
+    display: block;
+  }
+  .stack-pill:hover { background: rgba(21,94,20,0.1); }
+
+  /* CTA */
+  .over-cta {
+    background: #155e14;
+  }
+  .cta-inner {
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .cta-inner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: #f6f6e9;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .cta-inner p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(246,246,233,0.55);
+    margin-bottom: 32px;
+  }
+  .cta-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex;
+    background: #d2ffaa;
+    color: #155e14;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 100px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: #bff598; transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex;
+    background: transparent;
+    color: rgba(246,246,233,0.6);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 24px;
+    border-radius: 100px;
+    border: 1.5px solid rgba(246,246,233,0.15);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(246,246,233,0.35); color: #f6f6e9; transform: translateY(-2px); }
+
+  @media (max-width: 900px) {
+    .over-hero { padding: 110px 24px 60px; }
+    .kevin-grid { grid-template-columns: 1fr; gap: 40px; }
+    .kevin-visual { height: auto; padding: 20px 0; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .stack-categories { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) {
+    .values-grid, .steps-grid, .stack-categories { grid-template-columns: 1fr; }
+  }
+</style>
